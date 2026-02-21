@@ -1,0 +1,73 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type UserModel {
+  id: ID!
+  email: String!
+  role: Role!
+}
+
+"""User role"""
+enum Role {
+  USER
+  ADMIN
+}
+
+type LoginResponse {
+  user: UserModel!
+  token: String!
+}
+
+type MatchType {
+  question: String!
+  answer: String!
+  topic: String!
+  difficulty: Float!
+  similarityScore: Float
+}
+
+type SearchResponseType {
+  query: String!
+  topMatches: [MatchType!]!
+}
+
+type SimilarQuestion {
+  question: String!
+  answer: String!
+  topic: String!
+  difficulty: Float!
+  similarityScore: Float
+}
+
+type SemanticSearchResponse {
+  searchQuery: String!
+  top2ClosestResults: [SimilarQuestion!]!
+}
+
+type Query {
+  askQuestion(question: String!): String!
+  health: String!
+  protectedRoute: String!
+  search(query: String!): SearchResponseType!
+  semanticSearch(query: String!): SemanticSearchResponse!
+}
+
+type Mutation {
+  register(input: RegisterInput!): UserModel!
+  login(input: LoginInput!): LoginResponse!
+  logout: Boolean!
+  createQA(question: String!, answer: String!, difficulty: Float!, topic: String!): String!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+  role: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+  role: Role!
+}
